@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seara de colinde – Înscriere copii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#16224a; --candle:#f4b942; --snow:#f5f7fb; --pine:#2d5a4e; --berry:#a63d40; --ink:#1d2433; --line:#cfd6e6;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--snow);line-height:1.55;font-size:17px}
+header{background:var(--night);color:#fff;padding:44px 20px 52px;text-align:center;
+  background-image:radial-gradient(circle at 50% 118%,rgba(244,185,66,.42),transparent 55%)}
+header h1{font-family:'Lora',Georgia,serif;font-size:clamp(28px,6vw,42px);margin:0 0 10px;line-height:1.2}
+header p{margin:4px auto;max-width:34em;color:#dfe5f5}
+.when{display:inline-block;margin-top:14px;padding:8px 16px;border:1px solid var(--candle);border-radius:999px;color:var(--candle);font-weight:700}
+main{max-width:640px;margin:-28px auto 40px;padding:0 16px}
+form{background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 8px 30px rgba(22,34,74,.12)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-family:'Lora',Georgia,serif;font-weight:700;font-size:20px;color:var(--night);padding:0 0 10px;border-bottom:2px solid var(--candle);width:100%;margin-bottom:14px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+.hint{font-weight:400;color:#5b6479;font-size:15px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--candle);outline-offset:1px;border-color:var(--night)}
+.choice{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;padding:12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.choice input{margin-top:5px;accent-color:var(--pine)}
+.consent{font-weight:400;font-size:15px}
+button{width:100%;font:inherit;font-weight:700;font-size:18px;padding:15px;border:0;border-radius:10px;background:var(--pine);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:16px;padding:14px;border-radius:8px;display:none;font-weight:600}
+#msg.ok{display:block;background:#e4f2ec;color:#1d4a3c}
+#msg.err{display:block;background:#fbe6e6;color:#8a2a2d}
+footer{text-align:center;color:#5b6479;font-size:14px;padding:0 16px 30px}
+
+:root{--night:#2f55d4;--candle:#ffd23f;--snow:#eaf6ff;--pine:#7b4dff;--ink:#1d2433;--line:#ffd0a0}
+body{background:#eaf6ff}
+header{background:linear-gradient(135deg,#2f6df6 0%,#7b4dff 55%,#ff5fa2 100%)}
+header h1{text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.deco{font-size:28px;letter-spacing:.4em;margin-bottom:6px}
+
+.when{background:#ffd23f;color:#16224a;border:0}
+form{border-radius:24px;border:3px solid #ffd23f}
+input[type=text],input[type=tel],select,textarea{border-width:2px;border-radius:12px}
+fieldset:nth-of-type(1) legend{border-color:#ff5fa2}
+fieldset:nth-of-type(2) legend{border-color:#2fbf71}
+fieldset:nth-of-type(3) legend{border-color:#ff9f1c}
+.choice{border-width:2px;border-radius:14px}
+.choice:has(input:checked){background:#fff3c4;border-color:#ff9f1c}
+button{background:linear-gradient(90deg,#e8338a,#7b4dff);border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+footer a{color:#7b4dff}
+
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.flake{position:absolute;top:-40px;opacity:.9;text-shadow:0 0 3px rgba(22,34,74,.4);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="deco" aria-hidden="true">🎄⭐🔔⭐🎄</div>
+  <h1>Seara de colinde</h1>
+  <p>Copiii de la școala duminicală colindă la ușile celor dragi. Înscrieți-vă copilul și spuneți-ne cui să-i ducem colindul.</p>
+  <div class="when">24 decembrie · ora 18:00 · Biserica Cetatea Alba Iulia</div>
+</header>
+
+<main>
+<form id="f" novalidate>
+  <fieldset>
+    <legend>Copilul</legend>
+    <label for="copil">Numele copilului</label>
+    <input type="text" id="copil" name="copil" autocomplete="off" required>
+  </fieldset>
+
+  <fieldset>
+    <legend>Părintele</legend>
+    <label for="parinte">Numele părintelui</label>
+    <input type="text" id="parinte" name="parinte" autocomplete="name" required>
+    <label for="tel">Număr de telefon al părintelui</label>
+    <input type="tel" id="tel" name="telefon_parinte" inputmode="tel" autocomplete="tel" required>
+    <label>Veniți și dumneavoastră la colindat?</label>
+    <label class="choice"><input type="radio" name="participare" value="Rămâne cu copilul" required> Rămân și eu cu copilul</label>
+    <label class="choice"><input type="radio" name="participare" value="Îl lasă în grija noastră"> Îl las în grija voastră</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cui să-i ducem colindul?</legend>
+    <label for="colindat">Numele persoanei <span class="hint">(din partea copilului)</span></label>
+    <input type="text" id="colindat" name="persoana_colindata" required>
+    <label for="adresa">Adresa persoanei</label>
+    <textarea id="adresa" name="adresa" rows="2" required></textarea>
+    <label for="tel2">Număr de telefon al persoanei</label>
+    <input type="tel" id="tel2" name="telefon_persoana" inputmode="tel" required>
+  </fieldset>
+
+  <label class="choice consent"><input type="checkbox" id="acord" name="acord" value="Da" required>
+    <span>Sunt de acord ca datele de mai sus să fie folosite doar pentru organizarea acestei seri de colinde.</span></label>
+
+  <button type="submit" id="btn">Trimite înscrierea</button>
+  <div id="msg" role="status" aria-live="polite"></div>
+</form>
+</main>
+<footer><a href="lista.html">Vezi unde colindăm</a><br>Biserica Cetatea Alba Iulia · Școala duminicală</footer>
+
+<script>
+// LIPEȘTE AICI adresa web app-ului din Google Apps Script (se termină cu /exec)
+const SCRIPT_URL = "PUNE_AICI_URL_UL_APPS_SCRIPT";
+
+const f = document.getElementById('f'), btn = document.getElementById('btn'), msg = document.getElementById('msg');
+function show(cls, text){ msg.className = cls; msg.textContent = text; }
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  msg.className = '';
+  if(!f.checkValidity()){
+    f.reportValidity();
+    show('err', 'Mai sunt câmpuri necompletate. Verificați și încercați din nou.');
+    return;
+  }
+  if(SCRIPT_URL.startsWith('AKfycbypnx_0bfoXyVblgwgo5-SAvVpOVzaqN1nbwdAEfogTtV2R_RAsX2111CjZDL1pMkk3')){ show('err', 'Formularul nu este încă legat de Google Sheets.'); return; }
+  btn.disabled = true; btn.textContent = 'Se trimite…';
+  try{
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body:new URLSearchParams(new FormData(f)) });
+    f.reset();
+    show('ok', 'Mulțumim! Înscrierea a fost trimisă. Ne vedem la colindat!');
+  }catch(err){
+    show('err', 'Nu s’a putut trimite. Verificați conexiunea la internet și încercați din nou.');
+  }
+  btn.disabled = false; btn.textContent = 'Trimite înscrierea';
+});
+</script>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const box=document.createElement('div');box.className='snow';box.setAttribute('aria-hidden','true');
+  const cols=['#ffffff','#7bb8ff','#ff8fc8','#ffd23f','#7ee2a8'];
+  for(let i=0;i<30;i++){
+    const s=document.createElement('span');s.className='flake';s.textContent='❄';
+    s.style.cssText='left:'+Math.random()*100+'%;font-size:'+(12+Math.random()*16)+'px;color:'+cols[i%cols.length]+
+      ';animation-duration:'+(8+Math.random()*8)+'s;animation-delay:-'+Math.random()*14+'s;--dx:'+(Math.random()*80-40)+'px';
+    box.append(s);
+  }
+  document.body.append(box);
+}
+</script>
+</body>
+</html>
