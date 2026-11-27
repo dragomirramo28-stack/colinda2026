@@ -105,8 +105,7 @@ footer a{color:#7b4dff}
 <footer><a href="lista.html">Vezi unde colindăm</a><br>Biserica Cetatea Alba Iulia · Școala duminicală</footer>
 
 <script>
-// LIPEȘTE AICI adresa web app-ului din Google Apps Script (se termină cu /exec)
-const SCRIPT_URL = "PUNE_AICI_URL_UL_APPS_SCRIPT";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdGbOSsZ6dEdMQRhcnH1sTXYRdpnvClic5FP3hJcZy3kJA70VT7HIztef2ymHfOC8F/exec";
 
 const f = document.getElementById('f'), btn = document.getElementById('btn'), msg = document.getElementById('msg');
 function show(cls, text){ msg.className = cls; msg.textContent = text; }
@@ -119,7 +118,6 @@ f.addEventListener('submit', async e => {
     show('err', 'Mai sunt câmpuri necompletate. Verificați și încercați din nou.');
     return;
   }
-  if(SCRIPT_URL.startsWith('AKfycbypnx_0bfoXyVblgwgo5-SAvVpOVzaqN1nbwdAEfogTtV2R_RAsX2111CjZDL1pMkk3')){ show('err', 'Formularul nu este încă legat de Google Sheets.'); return; }
   btn.disabled = true; btn.textContent = 'Se trimite…';
   try{
     await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body:new URLSearchParams(new FormData(f)) });
