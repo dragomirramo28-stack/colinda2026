@@ -104,6 +104,7 @@ function randare(){
 }
 function panou(eroare){
   ech.replaceChildren();
+  if(echipa&&!cod) return;
   if(echipa){
     const b=el('a','', 'Ieși din modul echipă'); b.href='#'; b.onclick=ev=>{ev.preventDefault();cod='';salveaza('');incarca();}; ech.append(b); return;
   }
