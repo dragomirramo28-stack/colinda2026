@@ -52,6 +52,11 @@ fieldset:nth-of-type(3) legend{border-color:#ff9f1c}
 .choice:has(input:checked){background:#fff3c4;border-color:#ff9f1c}
 button{background:linear-gradient(90deg,#e8338a,#7b4dff);border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 footer a{color:#7b4dff}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.nav a{display:inline-block;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45)}
+.nav a:hover{background:rgba(255,255,255,.28)}
+.nav a.active{background:var(--candle);color:#16224a;border-color:var(--candle)}
+.nav a:focus-visible{outline:3px solid var(--candle);outline-offset:2px}
 
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .flake{position:absolute;top:-40px;opacity:.9;text-shadow:0 0 3px rgba(22,34,74,.4);animation:fall linear infinite}
@@ -63,7 +68,12 @@ footer a{color:#7b4dff}
   <div class="deco" aria-hidden="true">🎄⭐🔔⭐🎄</div>
   <h1>Seara de colinde</h1>
   <p>Copiii de la școala duminicală colindă la ușile celor dragi. Înscrieți-vă copilul și spuneți-ne cui să-i ducem colindul.</p>
-  <div class="when">24 decembrie · ora 18:00 · Biserica Cetatea Alba Iulia</div>
+  <div class="when">24 decembrie · ora 17:00 · Biserica Baptistă Cetatea Alba Iulia</div>
+  <nav class="nav" aria-label="Pagini">
+    <a href="index.html" class="active" aria-current="page">Înscriere</a>
+    <a href="lista.html">Unde colindăm</a>
+    <a href="colinde.html">Colinde</a>
+  </nav>
 </header>
 
 <main>
@@ -102,7 +112,7 @@ footer a{color:#7b4dff}
   <div id="msg" role="status" aria-live="polite"></div>
 </form>
 </main>
-<footer><a href="lista.html">Vezi unde colindăm</a><br>Biserica Cetatea Alba Iulia · Școala duminicală</footer>
+<footer><a href="lista.html">Vezi unde colindăm</a> · <a href="colinde.html">Vezi colindele</a><br>Biserica Baptistă Cetatea Alba Iulia · Școala duminicală</footer>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdGbOSsZ6dEdMQRhcnH1sTXYRdpnvClic5FP3hJcZy3kJA70VT7HIztef2ymHfOC8F/exec";
