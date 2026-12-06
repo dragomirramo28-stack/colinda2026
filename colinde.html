@@ -265,7 +265,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(let i=0;i<30;i++){
     const s=document.createElement('span');s.className='flake';s.textContent='❄';
     s.style.cssText='left:'+Math.random()*100+'%;font-size:'+(12+Math.random()*16)+'px;color:'+cols[i%cols.length]+
-      ';animation-duration:'+(8+Math.random()*8)+'s;animation-delay:-'+Math.random()*14+'s;--dx:'+(Math.random()*80-40)+'px';
+      ';animation-duration:'+(14+Math.random()*12)+'s;animation-delay:-'+Math.random()*22+'s;--dx:'+(Math.random()*80-40)+'px';
     box.append(s);
   }
   document.body.append(box);
