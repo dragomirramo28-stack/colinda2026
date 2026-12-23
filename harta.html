@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harta colindelor – Seara de colinde</title>
+<title>Harta și traseul optim – Seara de colinde</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -14,7 +14,7 @@ body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);ba
 header{background:linear-gradient(135deg,#2f6df6 0%,#7b4dff 55%,#ff5fa2 100%);color:#fff;padding:36px 20px 46px;text-align:center}
 .deco{font-size:28px;letter-spacing:.4em;margin-bottom:6px}
 h1{font-family:'Lora',Georgia,serif;font-size:clamp(28px,6vw,40px);margin:0 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
-header p{margin:0 auto;max-width:36em;color:#eef2ff}
+header p{margin:0 auto;max-width:38em;color:#eef2ff}
 .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .nav a{display:inline-block;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45)}
 .nav a:hover{background:rgba(255,255,255,.28)}
@@ -23,34 +23,43 @@ header p{margin:0 auto;max-width:36em;color:#eef2ff}
 main{max-width:920px;margin:-24px auto 34px;padding:0 16px}
 .toolbar{background:#fff;border:3px solid var(--candle);border-radius:18px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 22px rgba(22,34,74,.1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .stats{font-weight:700;color:var(--night);font-size:15px}
+.stats small{display:block;font-weight:600;color:#5b6479;font-size:13px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{font:inherit;font-size:14px;font-weight:700;padding:8px 13px;border-radius:10px;border:2px solid #d9d2ff;background:#f7f5ff;color:var(--night);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{background:#ece7ff}
 .btn.primary{background:#7b4dff;color:#fff;border-color:#7b4dff}
-#map{height:460px;width:100%;border-radius:18px;border:3px solid #fff;box-shadow:0 8px 26px rgba(22,34,74,.14);background:#dce8f7;z-index:1}
+.btn.gmaps-all{background:#2f55d4;color:#fff;border-color:#2f55d4}
+#map{height:470px;width:100%;border-radius:18px;border:3px solid #fff;box-shadow:0 8px 26px rgba(22,34,74,.14);background:#dce8f7;z-index:1}
 @media (max-width:600px){#map{height:380px}}
 .pin{width:30px;height:30px;border-radius:50%;background:#7b4dff;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pin.done{background:#2fbf71}
 .pin.approx{background:#ff9f1c;color:#16224a}
+.pin.start{width:36px;height:36px;background:#16224a;color:#ffd23f;font-size:18px;border:3px solid #ffd23f}
 .pin-me{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 4px rgba(37,99,235,.3)}
 .popup-title{font-family:'Lora',Georgia,serif;font-weight:700;font-size:16px;color:#2f55d4}
 .popup-sub{color:#5b6479;font-size:13px;margin:2px 0 6px}
 .popup-addr{font-size:14px;margin-bottom:6px}
+.popup-leg{font-size:12.5px;color:#1d4ed8;font-weight:700;margin-bottom:6px}
 .popup-note{font-size:12px;color:#9a5b00;background:#fff8db;padding:4px 7px;border-radius:6px;margin-bottom:6px}
 .popup-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .gmaps{display:inline-block;padding:6px 10px;border-radius:8px;background:#2f55d4;color:#fff !important;font-weight:700;font-size:13px;text-decoration:none}
 .tel-link{display:inline-block;font-weight:700;font-size:14px;color:#2f55d4;text-decoration:none;margin-top:2px}
-.list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;margin-top:16px}
+.list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px;margin-top:16px}
 .card{background:#fff;border-radius:14px;padding:12px 14px;border-left:6px solid #7b4dff;box-shadow:0 4px 14px rgba(22,34,74,.08);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.card.start-card{background:#16224a;color:#fff;border-left-color:#ffd23f}
+.card.start-card .who{color:#ffd23f}
+.card.start-card .from{color:#cfd8f3}
 .card.done{background:#e6f7ee;border-left-color:#2fbf71}
 .card.approx{border-left-color:#ff9f1c}
 .card:hover{transform:translateY(-1px)}
-.card .nr{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#7b4dff;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.card .nr{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#7b4dff;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.card.start-card .nr{background:#ffd23f;color:#16224a;font-size:16px}
 .card.done .nr{background:#2fbf71}
 .card.approx .nr{background:#ff9f1c;color:#16224a}
 .card .who{font-family:'Lora',Georgia,serif;font-weight:700;color:#2f55d4;font-size:17px}
 .card .from{font-size:13.5px;color:#5b6479}
 .card .addr{font-size:14.5px;margin-top:3px}
+.card .leg{font-size:12.5px;color:#1d4ed8;font-weight:700;margin-top:4px}
 .card .mini-links{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 .card .mini-links a{color:#7b4dff;font-weight:700;text-decoration:none}
 .card .mini-links a:hover{text-decoration:underline}
@@ -62,8 +71,8 @@ footer a{color:#7b4dff;font-weight:700}
 <body>
 <header>
   <div class="deco" aria-hidden="true">🎄⭐🔔⭐🎄</div>
-  <h1>Harta colindelor</h1>
-  <p>Toate adresele de colindat pe hartă, cu navigare rapidă pe Google Maps.</p>
+  <h1>Harta și traseul optim</h1>
+  <p>Plecare de la Biserica Baptistă Cetatea Alba Iulia, cu opririle numerotate în ordinea celui mai bun traseu.</p>
   <nav class="nav" aria-label="Pagini">
     <a href="index.html">Înscriere</a>
     <a href="lista.html">Unde colindăm</a>
@@ -74,14 +83,15 @@ footer a{color:#7b4dff;font-weight:700}
 
 <main>
   <div class="toolbar">
-    <div class="stats" id="stats">Se încarcă adresele…</div>
+    <div class="stats" id="stats">Se calculează traseul optim…</div>
     <div class="actions">
-      <button type="button" class="btn primary" id="fitBtn">🗺️ Vezi toate</button>
+      <a class="btn gmaps-all" id="allRouteBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none">🧭 Tot traseul (Google Maps)</a>
+      <button type="button" class="btn primary" id="fitBtn">🗺️ Vezi tot</button>
       <button type="button" class="btn" id="gpsBtn">📍 Poziția mea</button>
     </div>
   </div>
 
-  <div id="map" role="region" aria-label="Harta adreselor de colindat"></div>
+  <div id="map" role="region" aria-label="Harta traseului de colindat"></div>
   <div class="list-grid" id="cards"></div>
   <div class="note-box" id="skippedBox" style="display:none"></div>
 </main>
@@ -95,6 +105,13 @@ footer a{color:#7b4dff;font-weight:700}
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdGbOSsZ6dEdMQRhcnH1sTXYRdpnvClic5FP3hJcZy3kJA70VT7HIztef2ymHfOC8F/exec";
 
+const START_CHURCH = {
+  name: "Biserica Baptistă Cetatea Alba Iulia",
+  adresa: "Str. Dr. Ioan Rațiu nr. 13A, Alba Iulia",
+  lat: 46.0736819,
+  lon: 23.5649456
+};
+
 // Coordonate verificate pentru adresele curente din tabel + cache localStorage pentru adrese noi
 const KNOWN_COORDS = {
   "vasile goldis": { lat: 46.0687627, lon: 23.5536611, approx: false },
@@ -105,7 +122,8 @@ const KNOWN_COORDS = {
   "emil racovita nr 31 bloc 4": { lat: 46.0841346, lon: 23.5796949, approx: false },
   "zorilor nr 5 loc vintu de jos": { lat: 46.0104955, lon: 23.4581571, approx: true, note: "Pin orientativ în Vințu de Jos — folosește Google Maps pentru strada Zorilor nr. 5" },
   "zorilor nr 5": { lat: 46.0104955, lon: 23.4581571, approx: true, note: "Vințu de Jos (pin orientativ) — folosește Google Maps pentru strada exactă" },
-  "str: camil petrescu. nr:26": { lat: 46.0613963, lon: 23.5512467, approx: false }
+  "str: camil petrescu. nr:26": { lat: 46.0613963, lon: 23.5512467, approx: false },
+  "str. ariesului, ampoi 3": { lat: 46.0870205, lon: 23.5850276, approx: false }
 };
 
 function normAddr(s) {
@@ -140,17 +158,19 @@ function cleanQueryForGeocoder(addr) {
   return otherLoc ? `${q}, Judetul Alba, Romania` : `${q}, Alba Iulia, Judetul Alba, Romania`;
 }
 
-function gmapsUrl(item) {
+function gmapsQuery(item) {
   const n = normAddr(item.adresa);
-  let q = item.adresa;
   if (n.startsWith("zorilor") && !n.includes("vintu")) {
-    q = `${item.adresa}, Vințu de Jos, Județul Alba, România`;
-  } else if (!n.includes("romania")) {
-    q = hasLocality(n) || n.includes("alba")
-      ? `${item.adresa}, Județul Alba, România`
-      : `${item.adresa}, Alba Iulia, Județul Alba, România`;
+    return `${item.adresa}, Vințu de Jos, Județul Alba, România`;
   }
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  if (n.includes("romania")) return item.adresa;
+  return (hasLocality(n) || n.includes("alba"))
+    ? `${item.adresa}, Județul Alba, România`
+    : `${item.adresa}, Alba Iulia, Județul Alba, România`;
+}
+
+function gmapsUrl(item) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(gmapsQuery(item));
 }
 
 let geoCache = {};
@@ -165,7 +185,6 @@ async function geocodeAddress(addr) {
   if (geoCache[key]) return geoCache[key];
 
   const q = cleanQueryForGeocoder(addr);
-  // Bounded to Judetul Alba, Romania
   const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ro&viewbox=22.65,46.60,24.20,45.65&bounded=1&q=" + encodeURIComponent(q);
   try {
     const r = await fetch(url);
@@ -180,18 +199,126 @@ async function geocodeAddress(addr) {
   return null;
 }
 
-const map = L.map("map").setView([46.071, 23.558], 13);
+// Haversine distance in km
+function distKm(a, b) {
+  const R = 6371;
+  const dLat = (b.lat - a.lat) * Math.PI / 180;
+  const dLon = (b.lon - a.lon) * Math.PI / 180;
+  const s1 = Math.sin(dLat / 2), s2 = Math.sin(dLon / 2);
+  const h = s1 * s1 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * s2 * s2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+// Fallback TSP (Nearest-Neighbor + 2-opt open path from index 0 = church)
+function fallbackOptimize(points) {
+  const n = points.length;
+  if (n <= 2) return points.map((_, i) => i);
+  const used = new Array(n).fill(false);
+  const order = [0];
+  used[0] = true;
+  for (let step = 1; step < n; step++) {
+    const prev = order[order.length - 1];
+    let best = -1, bestD = Infinity;
+    for (let j = 1; j < n; j++) {
+      if (!used[j]) {
+        const d = distKm(points[prev], points[j]);
+        if (d < bestD) { bestD = d; best = j; }
+      }
+    }
+    order.push(best);
+    used[best] = true;
+  }
+  // 2-opt keeping index 0 fixed
+  let improved = true;
+  while (improved) {
+    improved = false;
+    for (let i = 1; i < n - 1; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const a = points[order[i - 1]], b = points[order[i]];
+        const c = points[order[j]], d = (j + 1 < n) ? points[order[j + 1]] : null;
+        const cur = distKm(a, b) + (d ? distKm(c, d) : 0);
+        const nxt = distKm(a, c) + (d ? distKm(b, d) : 0);
+        if (nxt + 1e-6 < cur) {
+          const rev = order.slice(i, j + 1).reverse();
+          order.splice(i, j - i + 1, ...rev);
+          improved = true;
+        }
+      }
+    }
+  }
+  return order;
+}
+
+// Try OSRM road-network TSP from church; fall back to Haversine 2-opt
+async function computeBestRoute(locatedStops) {
+  const allPoints = [{ lat: START_CHURCH.lat, lon: START_CHURCH.lon }, ...locatedStops.map(s => ({ lat: s.lat, lon: s.lon }))];
+  if (locatedStops.length === 0) {
+    return { orderedStops: [], geometry: null, totalKm: 0, totalMin: 0, roadBased: false };
+  }
+
+  const coordStr = allPoints.map(p => `${p.lon.toFixed(6)},${p.lat.toFixed(6)}`).join(";");
+  const url = `https://router.project-osrm.org/trip/v1/driving/${coordStr}?source=first&roundtrip=false&overview=full&geometries=geojson`;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6500);
+    const r = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    const data = await r.json();
+    if (data && data.code === "Ok" && data.trips && data.trips.length && data.waypoints) {
+      const trip = data.trips[0];
+      // waypoints[i].waypoint_index is the position in the optimized trip for input point i
+      const indexed = data.waypoints.map((wp, inputIdx) => ({ inputIdx, tripPos: wp.waypoint_index }));
+      indexed.sort((a, b) => a.tripPos - b.tripPos);
+      // indexed[0].inputIdx is 0 (church); remaining are stops 1..N
+      const orderedStops = [];
+      let legIdx = 0;
+      for (let k = 1; k < indexed.length; k++) {
+        const stop = locatedStops[indexed[k].inputIdx - 1];
+        const leg = trip.legs[legIdx++];
+        orderedStops.push({
+          ...stop,
+          legKm: leg ? leg.distance / 1000 : distKm(allPoints[indexed[k - 1].inputIdx], stop),
+          legMin: leg ? Math.max(1, Math.round(leg.duration / 60)) : null
+        });
+      }
+      return {
+        orderedStops,
+        geometry: trip.geometry,
+        totalKm: trip.distance / 1000,
+        totalMin: Math.round(trip.duration / 60),
+        roadBased: true
+      };
+    }
+  } catch (e) {}
+
+  // Fallback
+  const order = fallbackOptimize(allPoints);
+  const orderedStops = [];
+  let totalKm = 0;
+  for (let k = 1; k < order.length; k++) {
+    const prevPt = allPoints[order[k - 1]];
+    const stop = locatedStops[order[k] - 1];
+    const d = distKm(prevPt, stop);
+    totalKm += d;
+    orderedStops.push({ ...stop, legKm: d, legMin: null });
+  }
+  return { orderedStops, geometry: null, totalKm, totalMin: null, roadBased: false };
+}
+
+const map = L.map("map").setView([START_CHURCH.lat, START_CHURCH.lon], 13);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: "&copy; OpenStreetMap"
 }).addTo(map);
 
+const routeLayer = L.layerGroup().addTo(map);
 const markersLayer = L.layerGroup().addTo(map);
 let myPosMarker = null;
 let cod = "", echipa = false;
 try { cod = localStorage.getItem("cod") || ""; } catch (e) {}
 
 const markerByRand = {};
+let churchMarker = null;
 let lastBounds = null;
 
 function el(tag, cls, text) {
@@ -201,10 +328,31 @@ function el(tag, cls, text) {
   return e;
 }
 
+function buildMultiStopGoogleMaps(orderedStops) {
+  const remaining = orderedStops.filter(s => !s.colindat);
+  const list = remaining.length ? remaining : orderedStops;
+  if (!list.length) return null;
+  const uniquePts = [];
+  const seen = new Set();
+  list.forEach(s => {
+    const pt = s.approx ? gmapsQuery(s) : `${s.lat.toFixed(4)},${s.lon.toFixed(4)}`;
+    if (!seen.has(pt)) { seen.add(pt); uniquePts.push(s.approx ? gmapsQuery(s) : `${s.lat},${s.lon}`); }
+  });
+  // Google Maps supports origin + destination + up to 9 waypoints (10 destinations max)
+  const slice = uniquePts.slice(0, 10);
+  const origin = `${START_CHURCH.lat},${START_CHURCH.lon}`;
+  const dest = slice[slice.length - 1];
+  const wps = slice.slice(0, -1);
+  let u = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+  if (wps.length) u += `&waypoints=${encodeURIComponent(wps.join("|"))}`;
+  return u;
+}
+
 async function loadMap() {
   const statsEl = document.getElementById("stats");
   const cardsEl = document.getElementById("cards");
   const skippedEl = document.getElementById("skippedBox");
+  const allRouteBtn = document.getElementById("allRouteBtn");
 
   try {
     const r = await fetch(SCRIPT_URL + "?cod=" + encodeURIComponent(cod));
@@ -213,30 +361,28 @@ async function loadMap() {
     const valid = d.items.filter(it => isRealAddress(it.adresa));
     const skipped = d.items.length - valid.length;
 
+    routeLayer.clearLayers();
     markersLayer.clearLayers();
     cardsEl.replaceChildren();
     Object.keys(markerByRand).forEach(k => delete markerByRand[k]);
 
-    const bounds = [];
+    const located = [];
+    const unlocatedItems = [];
     const usedCoords = {};
-    let unlocated = 0;
 
     for (let idx = 0; idx < valid.length; idx++) {
       const it = valid[idx];
-      const num = idx + 1;
       const key = normAddr(it.adresa);
       let pos = KNOWN_COORDS[key] || geoCache[key] || null;
 
       if (!pos) {
-        statsEl.textContent = `Se localizează adresa ${num} din ${valid.length}…`;
+        statsEl.textContent = `Se localizează adresa ${idx + 1} din ${valid.length}…`;
         pos = await geocodeAddress(it.adresa);
         await new Promise(res => setTimeout(res, 1050));
       }
 
-      // Separate identical pins slightly so both are visible
-      let lat = pos ? pos.lat : null;
-      let lon = pos ? pos.lon : null;
       if (pos) {
+        let lat = pos.lat, lon = pos.lon;
         const cKey = lat.toFixed(5) + "," + lon.toFixed(5);
         const count = usedCoords[cKey] || 0;
         usedCoords[cKey] = count + 1;
@@ -244,51 +390,115 @@ async function loadMap() {
           lat += 0.00014 * count;
           lon += 0.00018 * count;
         }
-        bounds.push([lat, lon]);
-
-        const cls = it.colindat ? "pin done" : (pos.approx ? "pin approx" : "pin");
-        const icon = L.divIcon({
-          className: "",
-          html: `<div class="${cls}">${it.colindat ? "✓" : num}</div>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          popupAnchor: [0, -14]
-        });
-
-        const pop = document.createElement("div");
-        pop.append(
-          el("div", "popup-title", `${num}. ${it.persoana}`),
-          el("div", "popup-sub", `din partea lui ${it.copil}`),
-          el("div", "popup-addr", it.adresa)
-        );
-        if (pos.note) pop.append(el("div", "popup-note", pos.note));
-        if (echipa && it.telefon) {
-          const tel = el("a", "tel-link", "📞 " + it.telefon);
-          tel.href = "tel:" + String(it.telefon).replace(/[^\d+]/g, "");
-          pop.append(tel);
-        }
-        const acts = el("div", "popup-actions");
-        const nav = el("a", "gmaps", "📍 Navighează (Google Maps)");
-        nav.href = gmapsUrl(it);
-        nav.target = "_blank";
-        nav.rel = "noopener noreferrer";
-        acts.append(nav);
-        pop.append(acts);
-
-        const m = L.marker([lat, lon], { icon }).bindPopup(pop).addTo(markersLayer);
-        markerByRand[it.rand] = m;
+        located.push({ ...it, lat, lon, approx: !!pos.approx, note: pos.note || "" });
       } else {
-        unlocated++;
+        unlocatedItems.push(it);
       }
+    }
 
-      // List card below map
-      const card = el("div", "card" + (it.colindat ? " done" : (pos && pos.approx ? " approx" : "")));
+    statsEl.textContent = "Se calculează cel mai bun traseu de la biserică…";
+    const route = await computeBestRoute(located);
+    const orderedStops = route.orderedStops;
+
+    // Draw route polyline
+    if (route.geometry) {
+      L.geoJSON(route.geometry, {
+        style: { color: "#2f55d4", weight: 4.5, opacity: 0.82 }
+      }).addTo(routeLayer);
+    } else if (orderedStops.length) {
+      const pts = [[START_CHURCH.lat, START_CHURCH.lon], ...orderedStops.map(s => [s.lat, s.lon])];
+      L.polyline(pts, { color: "#2f55d4", weight: 4, opacity: 0.75, dashArray: "8 6" }).addTo(routeLayer);
+    }
+
+    const bounds = [[START_CHURCH.lat, START_CHURCH.lon]];
+
+    // Church start marker
+    const chPop = document.createElement("div");
+    chPop.append(
+      el("div", "popup-title", "⛪ Plecare: " + START_CHURCH.name),
+      el("div", "popup-addr", START_CHURCH.adresa)
+    );
+    churchMarker = L.marker([START_CHURCH.lat, START_CHURCH.lon], {
+      icon: L.divIcon({
+        className: "",
+        html: '<div class="pin start">⛪</div>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18],
+        popupAnchor: [0, -16]
+      }),
+      zIndexOffset: 500
+    }).bindPopup(chPop).addTo(markersLayer);
+
+    // Church start card
+    const startCard = el("div", "card start-card");
+    startCard.append(
+      el("div", "nr", "⛪"),
+      (() => {
+        const b = el("div", "");
+        b.append(
+          el("div", "who", "Plecare: Biserica Baptistă Cetatea"),
+          el("div", "from", "Punctul de pornire pentru traseu"),
+          el("div", "addr", START_CHURCH.adresa)
+        );
+        return b;
+      })()
+    );
+    startCard.onclick = () => {
+      map.setView([START_CHURCH.lat, START_CHURCH.lon], 16, { animate: true });
+      churchMarker.openPopup();
+      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    cardsEl.append(startCard);
+
+    // Ordered stop markers + cards
+    orderedStops.forEach((it, idx) => {
+      const num = idx + 1;
+      bounds.push([it.lat, it.lon]);
+      const cls = it.colindat ? "pin done" : (it.approx ? "pin approx" : "pin");
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="${cls}">${it.colindat ? "✓" : num}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -14]
+      });
+
+      const legText = it.legMin !== null
+        ? `+${it.legKm.toFixed(1)} km · ~${it.legMin} min de la oprirea anterioară`
+        : `+${it.legKm.toFixed(1)} km în linie dreaptă`;
+
+      const pop = document.createElement("div");
+      pop.append(
+        el("div", "popup-title", `${num}. ${it.persoana}`),
+        el("div", "popup-sub", `din partea lui ${it.copil}`),
+        el("div", "popup-addr", it.adresa),
+        el("div", "popup-leg", "🚗 " + legText)
+      );
+      if (it.note) pop.append(el("div", "popup-note", it.note));
+      if (echipa && it.telefon) {
+        const tel = el("a", "tel-link", "📞 " + it.telefon);
+        tel.href = "tel:" + String(it.telefon).replace(/[^\d+]/g, "");
+        pop.append(tel);
+      }
+      const acts = el("div", "popup-actions");
+      const nav = el("a", "gmaps", "📍 Navighează (Google Maps)");
+      nav.href = gmapsUrl(it);
+      nav.target = "_blank";
+      nav.rel = "noopener noreferrer";
+      acts.append(nav);
+      pop.append(acts);
+
+      const m = L.marker([it.lat, it.lon], { icon }).bindPopup(pop).addTo(markersLayer);
+      markerByRand[it.rand] = m;
+
+      const card = el("div", "card" + (it.colindat ? " done" : (it.approx ? " approx" : "")));
       const badge = el("div", "nr", it.colindat ? "✓" : String(num));
       const body = el("div", "");
       body.append(
-        el("div", "who", it.persoana),
+        el("div", "who", `${num}. ${it.persoana}`),
         el("div", "from", "din partea lui " + it.copil),
-        el("div", "addr", it.adresa)
+        el("div", "addr", it.adresa),
+        el("div", "leg", "🚗 " + legText)
       );
       const links = el("div", "mini-links");
       const gm = el("a", "", "Google Maps");
@@ -303,32 +513,66 @@ async function loadMap() {
         tl.onclick = ev => ev.stopPropagation();
         links.append(" · ", tl);
       }
-      if (!pos) links.append(" · ", el("span", "", "(negăsită automat pe hartă)"));
       body.append(links);
       card.append(badge, body);
       card.onclick = () => {
-        const mk = markerByRand[it.rand];
-        if (mk) {
-          map.setView(mk.getLatLng(), 16, { animate: true });
-          mk.openPopup();
-          document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
-        } else {
-          window.open(gmapsUrl(it), "_blank", "noopener");
-        }
+        map.setView(m.getLatLng(), 16, { animate: true });
+        m.openPopup();
+        document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
       };
       cardsEl.append(card);
-    }
+    });
+
+    // Any unlocated items at the end
+    unlocatedItems.forEach((it, idx) => {
+      const card = el("div", "card");
+      card.append(
+        el("div", "nr", "?"),
+        (() => {
+          const b = el("div", "");
+          b.append(
+            el("div", "who", it.persoana),
+            el("div", "from", "din partea lui " + it.copil),
+            el("div", "addr", it.adresa)
+          );
+          const links = el("div", "mini-links");
+          const gm = el("a", "", "Caută pe Google Maps");
+          gm.href = gmapsUrl(it);
+          gm.target = "_blank";
+          gm.rel = "noopener noreferrer";
+          links.append(gm, " · (negăsită automat)");
+          b.append(links);
+          return b;
+        })()
+      );
+      cardsEl.append(card);
+    });
 
     if (bounds.length) {
       lastBounds = L.latLngBounds(bounds);
       map.fitBounds(lastBounds, { padding: [32, 32] });
     }
+
     const doneCount = valid.filter(i => i.colindat).length;
-    statsEl.textContent = `${valid.length} adrese pe hartă (${doneCount} colindate)` + (unlocated ? ` · ${unlocated} doar cu Google Maps` : "");
+    const gmAllUrl = buildMultiStopGoogleMaps(orderedStops);
+    if (gmAllUrl) {
+      allRouteBtn.href = gmAllUrl;
+      allRouteBtn.style.display = "inline-flex";
+    } else {
+      allRouteBtn.style.display = "none";
+    }
+
+    statsEl.replaceChildren();
+    statsEl.append(`${orderedStops.length} opriri optimizate (${doneCount} colindate)`);
+    const sub = document.createElement("small");
+    sub.textContent = route.roadBased
+      ? `Traseu rutier optim de la biserică: ~${route.totalKm.toFixed(1)} km · ~${route.totalMin} min condus`
+      : `Traseu optimizat după distanță: ~${route.totalKm.toFixed(1)} km în linie dreaptă`;
+    statsEl.append(sub);
 
     if (skipped > 0) {
       skippedEl.style.display = "block";
-      skippedEl.textContent = `${skipped} înscrieri fără adresă completată („-”, „.”, „Nu avem”) nu sunt afișate pe hartă.`;
+      skippedEl.textContent = `${skipped} înscrieri fără adresă completată („-”, „.”, „Nu avem”) nu sunt incluse în traseu.`;
     } else {
       skippedEl.style.display = "none";
     }

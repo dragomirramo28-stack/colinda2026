@@ -59,7 +59,8 @@ footer a{color:#7b4dff}
 .nav a:focus-visible{outline:3px solid var(--candle);outline-offset:2px}
 
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-.flake{position:absolute;top:-40px;opacity:.9;text-shadow:0 0 3px rgba(22,34,74,.4);animation:fall linear infinite}
+.flake{position:absolute;top:-40px;opacity:.92;filter:drop-shadow(0 0 2px rgba(22,34,74,.38));animation:fall linear infinite}
+.flake svg{width:1em;height:1em;display:block}
 @keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(360deg)}}
 </style>
 </head>
@@ -144,8 +145,9 @@ f.addEventListener('submit', async e => {
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const box=document.createElement('div');box.className='snow';box.setAttribute('aria-hidden','true');
   const cols=['#ffffff','#7bb8ff','#ff8fc8','#ffd23f','#7ee2a8'];
+  const svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2V22M3.34 7L20.66 17M20.66 7L3.34 17M9 4.5L12 7L15 4.5M9 19.5L12 17L15 19.5M4.5 10.5L7.5 9.5L6.5 6.5M19.5 13.5L16.5 14.5L17.5 17.5M17.5 6.5L16.5 9.5L19.5 10.5M6.5 17.5L7.5 14.5L4.5 13.5"/></svg>';
   for(let i=0;i<30;i++){
-    const s=document.createElement('span');s.className='flake';s.textContent='❄';
+    const s=document.createElement('span');s.className='flake';s.innerHTML=svg;
     s.style.cssText='left:'+Math.random()*100+'%;font-size:'+(12+Math.random()*16)+'px;color:'+cols[i%cols.length]+
       ';animation-duration:'+(14+Math.random()*12)+'s;animation-delay:-'+Math.random()*22+'s;--dx:'+(Math.random()*80-40)+'px';
     box.append(s);
